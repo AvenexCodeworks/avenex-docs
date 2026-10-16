@@ -1,0 +1,11 @@
+{
+  "product": "Arke Forge",
+  "version": "0.1.0",
+  "production": false,
+  "modules": [
+    { "id": "workspace", "version": "0.1.0" },
+    { "id": "2d-pipeline", "version": "0.1.0" },
+    { "id": "3d-pipeline", "version": "0.1.0" },
+    { "id": "game-design-studio", "version": "0.1.0" }
+  ]
+}

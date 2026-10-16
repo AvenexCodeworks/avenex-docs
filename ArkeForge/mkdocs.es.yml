@@ -1,0 +1,37 @@
+INHERIT: mkdocs.yml
+site_url: https://docs.avenexstudio.com/ArkeForge/es/
+site_description: Entorno local asistido por IA para crear assets 2D y 3D y validarlos en Godot.
+docs_dir: docs/es
+site_dir: ../site/ArkeForge/es
+exclude_docs: ""
+theme:
+  language: es
+  palette:
+    - scheme: slate
+      primary: black
+      accent: cyan
+      toggle:
+        icon: material/weather-sunny
+        name: Modo claro
+    - scheme: default
+      primary: black
+      accent: cyan
+      toggle:
+        icon: material/weather-night
+        name: Modo oscuro
+extra:
+  version_label: "Versión preliminar"
+nav:
+  - Inicio: index.md
+  - Descargas: downloads.md
+  - Instalación: installation.md
+  - Espacio de trabajo: workspace.md
+  - Herramientas: tools.md
+  - Cómo usarlo:
+      - Resumen del flujo: how-to/index.md
+      - Asset 2D animado: how-to/animated-2d-asset.md
+      - Asset 3D animado: how-to/animated-3d-asset.md
+  - Operación y recursos: operations.md
+  - Tutoriales: tutorials.md
+  - Solución de problemas: troubleshooting.md
+  - Versiones: versions.md

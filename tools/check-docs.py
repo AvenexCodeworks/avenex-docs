@@ -10,7 +10,7 @@ from urllib.parse import unquote, urlsplit
 import yaml
 
 ROOT = Path(__file__).resolve().parents[1]
-PROJECTS = ("AvenexRaceControl", "CoDriverAIRaceEngineer")
+PROJECTS = ("AvenexRaceControl", "CoDriverAIRaceEngineer", "ArkeForge")
 PRIVATE_MARKERS = re.compile(
     r"RULE-T\d|ADMIN-T\d|DOC-T\d|DOCS-\d|RADIO-\d|ENG-\d|ENH-\d|"
     r"RE-\d|ADR-\d|2026-\d\d-\d\d|Pending capture|owner\.reported|"

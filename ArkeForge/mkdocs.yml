@@ -1,0 +1,74 @@
+site_name: Arke Forge
+site_description: Local AI-assisted workspace for creating 2D and 3D game assets and validating them in Godot.
+site_url: https://docs.avenexstudio.com/ArkeForge/
+repo_url: https://github.com/AvenexStudios/avenex-docs
+repo_name: AvenexStudios/avenex-docs
+edit_uri: ""
+
+docs_dir: docs
+exclude_docs: |
+  es/
+site_dir: ../site/ArkeForge
+
+theme:
+  name: material
+  custom_dir: ../AvenexRaceControl/overrides
+  language: en
+  features:
+    - navigation.sections
+    - navigation.top
+    - search.suggest
+    - search.highlight
+    - content.code.copy
+  palette:
+    - scheme: slate
+      primary: black
+      accent: cyan
+      toggle:
+        icon: material/weather-sunny
+        name: Light mode
+    - scheme: default
+      primary: black
+      accent: cyan
+      toggle:
+        icon: material/weather-night
+        name: Dark mode
+
+plugins:
+  - search
+
+extra:
+  product_version: "0.1.0"
+  version_label: "Preview version"
+  alternate:
+    - name: English
+      link: /ArkeForge/
+      lang: en
+    - name: Español
+      link: /ArkeForge/es/
+      lang: es
+
+markdown_extensions:
+  - admonition
+  - attr_list
+  - def_list
+  - md_in_html
+  - pymdownx.details
+  - pymdownx.superfences
+  - pymdownx.tabbed:
+      alternate_style: true
+
+nav:
+  - Overview: index.md
+  - Downloads: downloads.md
+  - Installation: installation.md
+  - Workspace: workspace.md
+  - Tools: tools.md
+  - How to use:
+      - Workflow overview: how-to/index.md
+      - Animated 2D asset: how-to/animated-2d-asset.md
+      - Animated 3D asset: how-to/animated-3d-asset.md
+  - Operations: operations.md
+  - Tutorials: tutorials.md
+  - Troubleshooting: troubleshooting.md
+  - Versions: versions.md

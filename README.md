@@ -19,6 +19,7 @@ pages remain inside each product documentation site.
 python -m pip install -r requirements.txt
 python -m mkdocs serve -f AvenexRaceControl/mkdocs.yml
 python -m mkdocs serve -f CoDriverAIRaceEngineer/mkdocs.yml
+python -m mkdocs serve -f ArkeForge/mkdocs.yml
 ```
 
 ## Publish
@@ -43,3 +44,5 @@ repository settings, set Pages source to **GitHub Actions**.
 - `CoDriverAIRaceEngineer/` builds the public CoDriver AI Race Engineer
   documentation at `/CoDriverAIRaceEngineer/` (English) and
   `/CoDriverAIRaceEngineer/es/` (Spanish).
+- `ArkeForge/` builds the public Arke Forge documentation at `/ArkeForge/`
+  (English) and `/ArkeForge/es/` (Spanish).
