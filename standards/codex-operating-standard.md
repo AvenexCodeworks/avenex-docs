@@ -99,6 +99,20 @@ expected change in `Scope`.
 - Shared operating standards belong in `avenex-docs/standards`.
 - Public docs describe approved user behavior only.
 
+## Product Language Requirements
+
+Every new Avenex application, software product, and website must support
+English and Spanish at minimum. Include both languages in the initial scope,
+acceptance criteria, testing, and release readiness. Apply this requirement to
+user-facing interfaces, messages, accessibility labels, and product-provided
+content. User-authored content remains in its original language.
+
+Define language selection, persistence, fallback, and locale-aware formatting
+as part of the product design. Externalize translatable strings as appropriate
+to the platform and verify both languages through the same core user flows
+before release. Treat missing required translations or broken core flows in
+either language as release blockers.
+
 ## Verification Rules
 
 For product repositories:
