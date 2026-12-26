@@ -6,6 +6,7 @@
 |---|---|---|
 | 1 | Diseño comprobable, dos hojas de ruta, producción modular, separación de simulación y efectos, entrega reproducible y dos veredictos manuales. | Usar las plantillas para planificar una partida, seguir una pieza desde el boceto y reproducir un defecto después de reiniciar. |
 | 2 | [Pedidos de assets v1](pedidos-lote.md), libro y empaquetador. Separar pieza, variante y referencia evita aplicar el flujo 3D a iconos o duplicar pedidos. | Validar el ejemplo de mochila, comprobar un asset y tres pedidos y rechazar una dependencia circular. |
+| 3 | [Pruebas de escala](entregas.md). Separar el coste de simulación, selección y presentación para evitar conclusiones a partir de un único promedio. | Repetir partida normal y choque sintético, comprobar simultaneidad y registrar el peor cuadro de la exportación. |
 
 ## Cómo mantenerlo
 

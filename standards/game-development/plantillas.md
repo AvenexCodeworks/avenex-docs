@@ -82,6 +82,12 @@ Veredicto visual [pendiente / aprobado / con observaciones]
 Observado y evidencia —
 Veredicto funcional [pendiente / aprobado / con observaciones]
 
+## Carga, cuando corresponda
+Unidades simultáneas por lado / reservas / escenario normal o sintético —
+Cámara / selección / duración / pasos por segundo / coste por paso —
+FPS medios / peor cuadro / memoria / respuesta a órdenes —
+Máximo funcional / máximo sostenido por equipo / límites sin validar —
+
 ## Seguimiento
 Incidencia / reproducción / corrección / nueva versión / regresión —
 Hito [cerrados/total] · MVP [cerrados/total] · Juego [cerrados/total]

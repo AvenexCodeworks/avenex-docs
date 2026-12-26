@@ -15,6 +15,14 @@
 
 Para medir, registrá versión, equipo, resolución, calidad, mapa, unidades por lado, duración, FPS y tiempos de cuadro. Repetí la misma situación antes y después del cambio. Si crecen mapa y población juntos, repetí fijando una variable. Un dato de un renderizador por software no predice el rendimiento de la placa del jugador. Cuando solo haya una apreciación subjetiva, registrala como tal.
 
+## Cómo probar batallas con muchas unidades
+
+1. Usá un despliegue reproducible. Comprobá el número de entidades activas por lado al mismo tiempo. Registrá reservas y refuerzos aparte. Mantené una partida pequeña como control.
+2. Separá dos ensayos. Jugá desde las posiciones normales hasta el resultado para detectar problemas de navegación. Después concentrá grupos en los accesos con un estado inicial controlado para medir el peor momento sin esperar la aproximación. Identificá esa segunda escena como sintética.
+3. Medí por separado el coste por paso de simulación, el tiempo de asignación de una orden masiva y los cuadros dibujados. Alterná terreno abierto y pasos angostos. Compará cámara fija, desplazamiento y selección completa. El coste del minimapa y de los indicadores también cuenta.
+4. Si el dibujo se vuelve costoso, ensayá agrupar instancias, marcar selección por color y reutilizar el dibujo si nada cambió. Invalidá la caché al mover la cámara, seleccionar, cambiar de estado o avanzar el reloj. Verificá que el nivel de detalle no afecte la simulación ni revele enemigos.
+5. Repetí en la exportación. Informá la duración, el promedio y el peor cuadro. Diferenciá máximo funcional, máximo sostenido en el equipo probado y objetivo pendiente. Los FPS con cámara fija pueden ocultar saltos de movimiento si la simulación se actualiza menos veces por segundo.
+
 ## Paquete para revisión
 
 1. Fijá la revisión fuente y las versiones del motor y sus plantillas. Importá desde una copia limpia. Revisá referencias faltantes, mayúsculas de rutas, licencias y archivos externos.
