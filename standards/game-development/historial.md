@@ -1,0 +1,14 @@
+# Historial del método
+
+[Guía para crear videojuegos](README.md)
+
+| Edición | Práctica incorporada | Cómo verificarla |
+|---|---|---|
+| 1 | Diseño comprobable, dos hojas de ruta, producción modular, separación de simulación y efectos, entrega reproducible y dos veredictos manuales. | Usar las plantillas para planificar una partida, seguir una pieza desde el boceto y reproducir un defecto después de reiniciar. |
+
+## Cómo mantenerlo
+
+1. Cuando una prueba o decisión cambie la manera de trabajar, distinguí la lección general de los detalles particulares del juego.
+2. Editá el procedimiento y su ejemplo o plantilla juntos. Si una regla queda reemplazada, explicá la razón y conservá la edición anterior en Git.
+3. Sumá una fila por revisión con edición, práctica, motivo y prueba reproducible. Verificá enlaces y retirale al ejemplo cualquier referencia privada.
+4. Registrá en el juego el enlace permanente a la revisión utilizada. Si el método sigue vigente, alcanza con dejar constancia en el cierre privado del hito.
