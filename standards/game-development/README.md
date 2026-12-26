@@ -4,7 +4,7 @@ Edición 1 · Método de producción de Avenex · [Estándar general](../codex-o
 
 Usá esta guía para pasar de una conversación de diseño a una versión que otra persona pueda instalar, probar y aprobar. El ejemplo es un juego de estrategia en tiempo real para PC. El orden de las pruebas sirve también para otros géneros. Cambiá los riesgos, las cámaras y el presupuesto de rendimiento según tu proyecto.
 
-**Ruta de lectura** · [Assets y animación](assets.md) · [Pruebas y entregas](entregas.md) · [Plantillas para copiar](plantillas.md) · [Historial del método](historial.md)
+**Ruta de lectura** · [Assets y animación](assets.md) · [Pedidos en lote](pedidos-lote.md) · [Excel v1](plantilla-assets-v1.xlsx) · [Pruebas y entregas](entregas.md) · [Plantillas para copiar](plantillas.md) · [Historial del método](historial.md)
 
 ## 1. Convertí la idea en decisiones observables
 

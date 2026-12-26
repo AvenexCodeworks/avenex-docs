@@ -4,6 +4,14 @@
 
 El punto de partida es la distancia de cámara a la que se debe reconocer una pieza. Un modelo puede funcionar en primer plano y perder su silueta al verse junto a decenas de unidades. Probá ambos extremos antes de encargar una familia entera.
 
+## Cómo pedir assets en lote
+
+[Descargar Excel v1](plantilla-assets-v1.xlsx) · [Instrucciones de entrega, columnas y validador](pedidos-lote.md)
+
+Usá un libro por juego y lote. En Assets registrá una vez cada pieza. En Pedidos indicá por separado qué necesita cada variante. Por ejemplo, una mochila puede necesitar un GLB, un icono PNG y una vista de control. Solo la primera fila se destina a reconstrucción. Vinculá las demás a la imagen aprobada con Depende_de.
+
+Para revisión entregá el XLSX y, si corresponde, las imágenes de entradas/. Para intercambio con el futuro importador de Arke Forge, generá el ZIP de producción con el validador. Importar o validar una planilla no autoriza la generación.
+
 ## 1. Inventario y responsabilidades
 
 Recorré las escenas, las fichas de juego y las interfaces. Identificá cada recurso por su función. Contá una malla reutilizada una vez y registrá dónde se instancia. Separá referencia, prototipo funcional, candidato y versión aprobada. Mantené las solicitudes futuras identificadas como propuestas.

@@ -47,18 +47,9 @@ Impacto en estándares [sin cambios / propio del juego / reutilizable] —
 
 ## Catálogo de producción
 
-Un archivo por tabla. Los identificadores vinculan piezas y vistas sin duplicar información de licencia o aprobación. Las filas son ejemplos ficticios.
+Para pedir assets, copiá la [plantilla Excel v1](plantilla-assets-v1.xlsx) y seguí el [contrato de entrega por lote](pedidos-lote.md). El empaquetador deriva las tablas del libro. Evitá mantener a mano versiones paralelas de los antiguos CSV de catálogo y prompts.
 
-```csv
-id;familia;nombre;padre;revision;estado;uso;fuente;licencia;archivo;ticket
-EX01;cuerpo;Explorador;;001;propuesta;unidad;pendiente;pendiente;EX01_body_v001.glb;ART-01
-EX01-X;auxiliar;Mochila;EX01;001;propuesta;espalda;pendiente;pendiente;EX01-X_pack_v001.glb;ART-02
-```
-
-```csv
-id;revision;variante;aspecto;positivo;negativo;referencia;modelo;semilla;flujo;salida
-EX01;001;pose_A;1:1;full body rescue scout in A pose;cropped feet;concept.png;pendiente;pendiente;pendiente;EX01_A_v001.png
-```
+Una pieza puede tener varias solicitudes. Asset_ID identifica la pieza, Pedido_ID la variante solicitada y la revisión identifica cada resultado. Vinculá al pedido el ticket y la evidencia de recepción en el registro privado del juego.
 
 ```md
 ## Recepción de [ID y revisión]
