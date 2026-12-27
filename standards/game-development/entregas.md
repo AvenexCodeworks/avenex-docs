@@ -23,6 +23,12 @@ Para medir, registrá versión, equipo, resolución, calidad, mapa, unidades por
 4. Si el dibujo se vuelve costoso, ensayá agrupar instancias, marcar selección por color y reutilizar el dibujo si nada cambió. Invalidá la caché al mover la cámara, seleccionar, cambiar de estado o avanzar el reloj. Verificá que el nivel de detalle no afecte la simulación ni revele enemigos.
 5. Repetí en la exportación. Informá la duración, el promedio y el peor cuadro. Diferenciá máximo funcional, máximo sostenido en el equipo probado y objetivo pendiente. Los FPS con cámara fija pueden ocultar saltos de movimiento si la simulación se actualiza menos veces por segundo.
 
+### Cuando dos modos comparten el editor
+
+Probá los límites entrando por todos los caminos disponibles. Por ejemplo, si una plantilla admite 8 personajes y el modo ampliado 40, empezá en el editor con 7, sumá el octavo y luego el noveno. Repetí entrando directamente al selector ampliado. Verificá que el modo de destino valide su propio presupuesto y que el plan original siga siendo válido al volver.
+
+Escribí cantidades distintas para ambos bandos, cambiá un rol y verificá la suma. Guardá, cargá y contá las unidades que realmente aparecen en escena, separando reservas. Comprobá también el máximo, el valor que lo supera y la carga de un archivo anterior. Una prueba que modifica solo el modelo en memoria puede pasar por alto un bloqueo del botón de despliegue.
+
 ## Paquete para revisión
 
 1. Fijá la revisión fuente y las versiones del motor y sus plantillas. Importá desde una copia limpia. Revisá referencias faltantes, mayúsculas de rutas, licencias y archivos externos.

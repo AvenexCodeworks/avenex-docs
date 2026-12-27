@@ -83,6 +83,7 @@ Observado y evidencia —
 Veredicto funcional [pendiente / aprobado / con observaciones]
 
 ## Carga, cuando corresponda
+Ruta de entrada / límite de origen y destino / cantidad solicitada, guardada y desplegada —
 Unidades simultáneas por lado / reservas / escenario normal o sintético —
 Cámara / selección / duración / pasos por segundo / coste por paso —
 FPS medios / peor cuadro / memoria / respuesta a órdenes —
