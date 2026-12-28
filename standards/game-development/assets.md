@@ -6,11 +6,15 @@ El punto de partida es la distancia de cámara a la que se debe reconocer una pi
 
 ## Cómo pedir assets en lote
 
-[Descargar Excel v1](plantilla-assets-v1.xlsx) · [Instrucciones de entrega, columnas y validador](pedidos-lote.md)
+[Descargar Excel v2](plantilla-assets-v2.xlsx) · [Instrucciones de entrega, columnas y validador](pedidos-lote.md)
 
 Usá un libro por juego y lote. En Assets registrá una vez cada pieza. En Pedidos indicá por separado qué necesita cada variante. Por ejemplo, una mochila puede necesitar un GLB, un icono PNG y una vista de control. Solo la primera fila se destina a reconstrucción. Vinculá las demás a la imagen aprobada con Depende_de.
 
 Para revisión entregá el XLSX y, si corresponde, las imágenes de entradas/. Para intercambio con el futuro importador de Arke Forge, generá el ZIP de producción con el validador. Importar o validar una planilla no autoriza la generación.
+
+### Equipamiento y variantes
+
+Seguí la [guía de composición modular](composiciones.md). Una variante conserva la versión aprobada de su base, su rig y animaciones compatibles. Modelá accesorios por separado. Al cambiar de equipamiento, registrá los montajes sin volver a pedir la geometría del personaje o vehículo. La revisión anterior conserva exactamente sus componentes.
 
 ## 1. Inventario y responsabilidades
 

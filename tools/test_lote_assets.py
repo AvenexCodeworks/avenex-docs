@@ -71,3 +71,79 @@ class TestBatch(unittest.TestCase):
                 with self.assertRaises(ValueError):
                     validate(self.tables(), self.root)
                 target.value = old
+
+
+class ModularBatch(unittest.TestCase):
+    def setUp(self):
+        tmp = TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        self.root = Path(tmp.name)
+        self.file = self.root / "mod.xlsx"
+        self.book = load_workbook(TEMPLATE.with_name("plantilla-assets-v2.xlsx"))
+        for col, val in enumerate(["DEMO", "Estación", "L01"], 2):
+            self.book["Proyecto"].cell(2, col, val)
+        for asset, label, version, kind in [
+            ("HEROE", "Explorador", "HER-R1", "BASE"),
+            ("LINTERNA", "Linterna", "LUZ-R1", "PIEZA"),
+            ("ESCUDO", "Escudo", "ESC-R1", "PIEZA"),
+        ]:
+            self.book["Assets"].append([asset, label, "Personaje" if kind == "BASE" else "Equipo"])
+            self.book["Versiones"].append([version, asset, kind, "BORRADOR"])
+        self.book["Anclajes"].append(["DER", "HER-R1", "hand_r", "Hand.R"])
+        self.book["Anclajes"].append(["IZQ", "HER-R1", "hand_l", "Hand.L"])
+        self.book["Composiciones"].append(["EXPL-R1","EXPL","HER-R1","BORRADOR","AMBOS"])
+        self.book["Montajes"].append(["M01","EXPL-R1","LUZ-R1","DER","grip"])
+        self.book["Montajes"].append(["M02","EXPL-R1","ESC-R1","IZQ","handle"])
+
+    def tables(self):
+        self.book.save(self.file)
+        return read(self.file)
+
+    def test_no_generation(self):
+        data = self.tables()
+        out = self.root / "demo.zip"
+        package(data, validate(data, self.root), out)
+        with ZipFile(out) as z:
+            self.assertEqual(len(z.namelist()), 10)
+            self.assertEqual(len(z.read("Pedidos.csv").splitlines()), 1)
+            self.assertEqual(len(z.read("Montajes.csv").splitlines()), 3)
+        data["Composiciones"]["EXPL-R1"]["Estado"] = "LISTO"
+        for v in data["Versiones"].values():
+            v.update(Estado="APROBADA", SHA256="a"*64)
+        validate(data, self.root)
+        data["Versiones"]["ESC-R1"]["Estado"] = "BORRADOR"
+        with self.assertRaisesRegex(ValueError, "pieza sin aprobar"):
+            validate(data, self.root)
+
+    def test_conflicts(self):
+        data = self.tables()
+        for table, key, field, value in [
+            ("Anclajes","DER","Punto","HAND_L"), ("Composiciones","EXPL-R1","Estado","LISTO"),
+            ("Versiones","HER-R1","Estado","APROBADA"), ("Montajes","M02","Anclaje_ID","DER"),
+            ("Montajes","M02","Apoyo_ID","IZQ"), ("Montajes","M02","Pieza_Version_ID","HER-R1"),
+            ("Composiciones","EXPL-R1","Base_Version_ID","LATEST"),
+            ("Proyecto","DEMO","Version_Formato","1"),
+        ]:
+            row = data[table][key]
+            prev = row[field]
+            row[field] = value
+            with self.subTest(field=field), self.assertRaises(ValueError):
+                validate(data, self.root)
+            row[field] = prev
+
+    def test_two_hands(self):
+        data = self.tables()
+        data["Montajes"]["M01"].update(Apoyo_ID="IZQ", Agarre_Apoyo="support")
+        with self.assertRaisesRegex(ValueError, "ocupado"):
+            validate(data, self.root)
+        del data["Montajes"]["M02"]
+        validate(data, self.root)
+
+    def test_simple_v2(self):
+        for sheet in ["Composiciones", "Montajes", "Anclajes", "Versiones"]:
+            self.book[sheet].delete_rows(2, 8)
+        self.book["Pedidos"].append(["P1","HEROE","Base","REFERENCIA_3D","OBJETO_3D","BORRADOR"])
+        validate(self.tables(), self.root)
+        del self.book["Anclajes"]
+        with self.assertRaisesRegex(ValueError, "Anclajes"):
+            self.tables()

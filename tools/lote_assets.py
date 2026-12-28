@@ -1,4 +1,4 @@
-"""Validate an Arke Forge v1 workbook and optionally package its tables. Never runs jobs."""
+"""Validate an Arke Forge v1 or v2 workbook and optionally package its tables. Never runs jobs."""
 import argparse
 import csv
 import io
@@ -17,6 +17,13 @@ SCHEMA = {
     "Estilos": "Estilo_ID Nombre Descripcion",
     "Referencias": "Referencia_ID Archivo Fuente Licencia",
 }
+MODULAR = {
+    "Versiones": "Version_ID Asset_ID Tipo Estado SHA256 Rig_ID Notas",
+    "Anclajes": "Anclaje_ID Version_ID Punto Hueso Notas",
+    "Composiciones": "Composicion_ID Variante_ID Base_Version_ID Estado Exportacion Notas",
+    "Montajes": "Montaje_ID Composicion_ID Pieza_Version_ID Anclaje_ID Agarre Apoyo_ID Agarre_Apoyo Notas",
+}
+V2 = {k: v.split() for k, v in MODULAR.items()}
 HEADERS = {k: v.split() for k, v in SCHEMA.items()}
 FLOWS = {
     "IMAGEN_2D": ("PNG", "WEBP"),
@@ -31,14 +38,18 @@ STATES = ("BORRADOR", "LISTO", "PAUSADO")
 ID = re.compile(r"[A-Z0-9][A-Z0-9_-]{0,63}")
 FILE = re.compile(r"entradas/[A-Za-z0-9_-]+\.(?:png|jpg|jpeg|webp)")
 REQUIRED = {"Proyecto": 4, "Assets": 3, "Pedidos": 6, "Perfiles": 5,
-            "Estilos": 2, "Referencias": 4}
+            "Estilos": 2, "Referencias": 4, "Versiones": 4,
+            "Anclajes": 3, "Composiciones": 5, "Montajes": 5}
 
 
 def read(path):
     book = load_workbook(path, read_only=True, data_only=False)
     tables = {}
     try:
-        for name, keys in HEADERS.items():
+        schema = dict(HEADERS)
+        if set(book.sheetnames).intersection(V2):
+            schema.update(V2)
+        for name, keys in schema.items():
             if name not in book:
                 raise ValueError(f"Falta hoja {name}")
             rows = book[name].iter_rows()
@@ -82,10 +93,11 @@ def number(row, field, low, high):
 
 def validate(tables, folder):
     projects, assets, jobs, profiles, styles, refs = (tables[k] for k in HEADERS)
-    if len(projects) != 1 or not assets or not jobs:
-        raise ValueError("Se necesita un proyecto, al menos un asset y un pedido")
+    modular = all(k in tables for k in V2)
+    if len(projects) != 1 or not assets or not (jobs or tables.get("Composiciones")):
+        raise ValueError("Se necesita un proyecto, assets y pedidos o composiciones")
     p = next(iter(projects.values()))
-    if p["Version_Formato"] != "1" or not ID.fullmatch(p["Lote_ID"]):
+    if p["Version_Formato"] != ("2" if modular else "1") or not ID.fullmatch(p["Lote_ID"]):
         raise ValueError("Proyecto: revisar Version_Formato y Lote_ID")
     parents = {}
     for key, a in assets.items():
@@ -126,6 +138,8 @@ def validate(tables, folder):
             tuple(TopologicalSorter(graph).static_order())
         except CycleError as exc:
             raise ValueError("Ciclo: " + " → ".join(exc.args[1])) from None
+    if modular:
+        validate_modules(tables)
     files = {}
     for key, ref in refs.items():
         filename = ref["Archivo"]
@@ -140,9 +154,65 @@ def validate(tables, folder):
     return list(files.values())
 
 
+def validate_modules(tables):
+    versions, anchors, variants, mounts = (tables[k] for k in V2)
+    points, occupied, assembled, bases = set(), set(), set(), {}
+
+    def check(row, valid, message):
+        if not valid:
+            raise ValueError(f"{row['_loc']}: {message}")
+
+    for v in versions.values():
+        check(v, v["Asset_ID"] in tables["Assets"], "Asset_ID desconocido")
+        check(v, v["Tipo"] in ("BASE", "PIEZA"), "Tipo inválido")
+        check(v, v["Estado"] in ("BORRADOR", "APROBADA"), "Estado inválido")
+        if v["SHA256"] or v["Estado"] == "APROBADA":
+            check(v, re.fullmatch("[0-9a-fA-F]{64}", v["SHA256"]), "SHA256 inválido")
+        if v["Rig_ID"]:
+            check(v, ID.fullmatch(v["Rig_ID"]), "Rig_ID inválido")
+    for a in anchors.values():
+        parent = versions.get(a["Version_ID"], {})
+        check(a, parent.get("Tipo") == "BASE", "falta versión base")
+        check(a, not parent["Rig_ID"] or a["Hueso"], "falta hueso del rig")
+        point = a["Version_ID"], a["Punto"].casefold()
+        check(a, point not in points, "punto duplicado")
+        points.add(point)
+    for c in variants.values():
+        base = versions.get(c["Base_Version_ID"], {})
+        check(c, base.get("Tipo") == "BASE", "Base_Version_ID inválida")
+        check(c, c["Estado"] in STATES, "Estado inválido")
+        check(c, c["Exportacion"] in ("MODULAR", "ENSAMBLADO", "AMBOS"), "Exportacion inválida")
+        check(c, ID.fullmatch(c["Variante_ID"]), "Variante_ID inválida")
+        check(c, bases.setdefault(c["Variante_ID"], base["Asset_ID"]) == base["Asset_ID"],
+              "cambió la identidad de la base")
+        if c["Estado"] == "LISTO":
+            check(c, base["Estado"] == "APROBADA", "base sin aprobar")
+    for row in mounts.values():
+        cid = row["Composicion_ID"]
+        check(row, cid in variants, "Composicion_ID desconocida")
+        c = variants[cid]
+        piece = versions.get(row["Pieza_Version_ID"], {})
+        check(row, piece.get("Tipo") == "PIEZA", "falta versión de pieza")
+        base = versions[c["Base_Version_ID"]]
+        check(row, base["Asset_ID"] != piece["Asset_ID"], "automontaje")
+        if c["Estado"] == "LISTO":
+            check(row, piece["Estado"] == "APROBADA", "pieza sin aprobar")
+        check(row, bool(row["Apoyo_ID"]) == bool(row["Agarre_Apoyo"]), "apoyo incompleto")
+        for socket in [row["Anclaje_ID"]] + ([row["Apoyo_ID"]] if row["Apoyo_ID"] else []):
+            check(row, anchors.get(socket, {}).get("Version_ID") == c["Base_Version_ID"],
+                  "anclaje desconocido o de otra versión")
+            check(row, (cid, socket) not in occupied, "anclaje ocupado")
+            occupied.add((cid, socket))
+        assembled.add(cid)
+    for cid, c in variants.items():
+        check(c, cid in assembled, "composición sin montajes")
+
+
 def package(tables, files, output):
     with ZipFile(output, "x", compression=ZIP_DEFLATED) as archive:
-        for sheet, fields in HEADERS.items():
+        for sheet, fields in (HEADERS | V2).items():
+            if sheet not in tables:
+                continue
             buf = io.StringIO(newline="")
             writer = csv.DictWriter(buf, fields, delimiter=";", extrasaction="ignore")
             writer.writeheader()

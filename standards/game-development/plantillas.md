@@ -47,7 +47,7 @@ Impacto en estándares [sin cambios / propio del juego / reutilizable] —
 
 ## Catálogo de producción
 
-Para pedir assets, copiá la [plantilla Excel v1](plantilla-assets-v1.xlsx) y seguí el [contrato de entrega por lote](pedidos-lote.md). El empaquetador deriva las tablas del libro. Evitá mantener a mano versiones paralelas de los antiguos CSV de catálogo y prompts.
+Para pedir assets, copiá la [plantilla Excel v2](plantilla-assets-v2.xlsx) y seguí el [contrato de entrega por lote](pedidos-lote.md). El empaquetador deriva las tablas del libro. Evitá mantener a mano versiones paralelas de los antiguos CSV de catálogo y prompts.
 
 Una pieza puede tener varias solicitudes. Asset_ID identifica la pieza, Pedido_ID la variante solicitada y la revisión identifica cada resultado. Vinculá al pedido el ticket y la evidencia de recepción en el registro privado del juego.
 

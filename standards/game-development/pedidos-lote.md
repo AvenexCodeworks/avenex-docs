@@ -1,15 +1,21 @@
 # Cómo entregar un lote de assets para Arke Forge
 
-[Guía de assets](assets.md) · [Descargar la plantilla de Excel](plantilla-assets-v1.xlsx) · [Validador y empaquetador](../../tools/lote_assets.py)
+[Guía de assets](assets.md) · [Descargar la plantilla de Excel](plantilla-assets-v2.xlsx) · [Validador y empaquetador](../../tools/lote_assets.py)
 
-**Versión 1 · Un juego, un lote, una fila por variante.** Este es el formato de intercambio para los equipos. Ya se puede preparar, validar y empaquetar un pedido. La importación automática en Arke Forge está pendiente. El empaquetador se ejecuta localmente y no genera imágenes, modelos ni solicitudes de red.
+**Versión 2 · Un juego por lote, una revisión por composición.** Este es el formato de intercambio para los equipos. Ya se puede preparar, validar y empaquetar un pedido. La importación automática en Arke Forge está pendiente. El empaquetador se ejecuta localmente y no genera imágenes, modelos ni solicitudes de red.
+
+## Elegir el formato
+
+Usá la [guía modular](composiciones.md) para incorporar equipo, anclajes y versiones. Una composición de piezas existentes se registra sin crear un nuevo prompt. Para pedidos simples dejá vacías las cuatro hojas modulares.
+
+El validador sigue aceptando [libros v1](plantilla-assets-v1.xlsx) con las seis hojas originales y Version_Formato 1. Para migrar, copiá las filas de datos en las seis hojas equivalentes de v2, sin duplicar los perfiles de ejemplo. Conservá las claves y usá Version_Formato 2. No alcanza con cambiar el número en un libro viejo.
 
 ## Qué entregar
 
 | Destinatario | Entrega |
 |---|---|
 | Persona o agente que revisa los pedidos | Una copia del XLSX completada. Para revisar también las imágenes, adjuntá la carpeta `entradas/` junto al libro dentro de un ZIP de revisión. Si todavía no hay imágenes, alcanza el XLSX. |
-| Arke Forge, cuando esté disponible el importador | Un único ZIP de producción creado con el empaquetador. Incluye seis tablas CSV en la raíz y las imágenes externas declaradas. Sin carpetas envolventes, libros duplicados ni instrucciones sueltas. |
+| Arke Forge, cuando esté disponible el importador | Un único ZIP de producción creado con el empaquetador. Incluye diez tablas CSV en v2 o seis en v1 en la raíz y las imágenes externas declaradas. Sin carpetas envolventes, libros duplicados ni instrucciones sueltas. |
 | Repositorio público de documentación | Solo esta plantilla, el método y ejemplos ficticios. El libro real y las imágenes se mantienen en el espacio privado del juego. |
 
 Para **generar desde texto**, completá Prompt. Para **usar una imagen existente**, guardala en `entradas/`, declarala en Referencias y vinculá su clave al pedido. Para **derivar un pedido de otro**, usá Depende_de con la clave del pedido anterior. No hace falta tener su imagen cuando se planifica el lote.
@@ -17,7 +23,7 @@ Para **generar desde texto**, completá Prompt. Para **usar una imagen existente
 ## Preparación paso a paso
 
 1. Copiá la plantilla al proyecto. Nombrala, por ejemplo, `DEMO_L01.xlsx`. No cambies nombres de hojas, orden ni encabezados. Escribí desde la fila 2. Las columnas verdes son obligatorias. Inicio y Ejemplos quedan fuera de la exportación.
-2. En Proyecto, dejá una fila con la versión 1, el ID del juego, su nombre y el ID del lote. Usá un lote nuevo para una entrega distinta. Para corregir uno existente, conservá sus claves.
+2. En Proyecto, dejá una fila con la versión 2, el ID del juego, su nombre y el ID del lote. Usá un lote nuevo para una entrega distinta. Para corregir uno existente, conservá sus claves.
 3. En Assets, registrá una pieza por ID. Una mochila reutilizable cuenta una vez, aunque la usen varios personajes. En Estilos podés registrar una familia visual, facción, paleta o doctrina. Dejá Estilos vacío si no aplica.
 4. Revisá Perfiles. Editá los ejemplos o agregá otros para tu juego. En Pedidos, usá un perfil compatible con el flujo de **esa variante**. Un icono y una malla de la misma pieza requieren pedidos distintos.
 5. Si el pedido necesita archivos externos, registralos en Referencias, con fuente y licencia verificables. Excluí archivos no vinculados, credenciales, entornos, pesos y rutas absolutas.
@@ -25,7 +31,7 @@ Para **generar desde texto**, completá Prompt. Para **usar una imagen existente
 
 ### Ejemplo mínimo sin imágenes externas
 
-En Proyecto usá `1`, `DEMO`, `Estación de rescate` y `L01`. En Assets completá `EX01-X`, `Mochila` y `Equipo`. Conservá los perfiles de la plantilla. En Pedidos, copiá estas tres filas. Se muestran solo las columnas usadas.
+En Proyecto usá `2`, `DEMO`, `Estación de rescate` y `L01`. En Assets completá `EX01-X`, `Mochila` y `Equipo`. Conservá los perfiles de la plantilla. En Pedidos, copiá estas tres filas. Se muestran solo las columnas usadas.
 
 | Pedido_ID | Asset_ID | Variante | Flujo | Perfil_ID | Estado | Depende_de | Prompt |
 |---|---|---|---|---|---|---|---|
@@ -45,7 +51,7 @@ python tools/lote_assets.py DEMO_L01.xlsx
 python tools/lote_assets.py DEMO_L01.xlsx --zip DEMO_L01.zip
 ```
 
-El primer comando del script solo valida. La opción `--zip` vuelve a validar y crea un archivo nuevo. Si ya existe, elegí otro nombre de salida. No borres una entrega anterior. Las rutas de imágenes se resuelven desde la carpeta del XLSX. El ZIP contiene las seis tablas obligatorias. El ejemplo incluye también una imagen opcional.
+El primer comando del script solo valida. La opción `--zip` vuelve a validar y crea un archivo nuevo. Si ya existe, elegí otro nombre de salida. No borres una entrega anterior. Las rutas de imágenes se resuelven desde la carpeta del XLSX. El ZIP contiene diez tablas en v2. El ejemplo incluye también una imagen opcional.
 
 ```text
 Proyecto.csv
@@ -54,6 +60,10 @@ Pedidos.csv
 Perfiles.csv
 Estilos.csv
 Referencias.csv
+Versiones.csv
+Anclajes.csv
+Composiciones.csv
+Montajes.csv
 entradas/mochila.png
 ```
 
@@ -61,13 +71,13 @@ Los CSV se guardan en UTF-8 con BOM, separador punto y coma, comillas dobles par
 
 **Qué queda a cargo del equipo.** Confirmar que los archivos sean imágenes válidas y autorizadas, que cada prompt coincida con su uso, que las dimensiones sirvan al modelo y que el perfil esté disponible. El script valida estructura y presencia de archivos. No autentica licencias, inspecciona píxeles ni prueba compatibilidad con el proveedor.
 
-## Diccionario de columnas
+## Diccionario de las seis hojas comunes
 
 Las claves internas usan entre 1 y 64 caracteres ASCII, empiezan por letra mayúscula o número y admiten después mayúsculas, números, guion y guion bajo. Guardalas como texto para preservar ceros iniciales. Las claves deben ser únicas dentro de su tabla. Nombre y Variante admiten espacios y acentos. No identifiques una pieza por el nombre visible.
 
 | Hoja | Obligatorias | Opcionales |
 |---|---|---|
-| Proyecto | Version_Formato (1), Proyecto_ID, Nombre, Lote_ID | Ninguna |
+| Proyecto | Version_Formato (2), Proyecto_ID, Nombre, Lote_ID | Ninguna |
 | Assets | Asset_ID, Nombre, Categoria | Estilo_ID, Padre_ID, Clave_Juego, Fuente, Licencia, Notas |
 | Pedidos | Pedido_ID, Asset_ID, Variante, Flujo, Perfil_ID, Estado | Prioridad, Depende_de, Referencias, Prompt, Negativo, Notas |
 | Perfiles | Perfil_ID, Flujo, Ancho, Alto, Formato | Fondo, Modelo, Semilla, Notas |
@@ -108,4 +118,4 @@ Las claves internas usan entre 1 y 64 caracteres ASCII, empiezan por letra mayú
 
 ## Mensaje para el agente del juego
 
-> Adaptá el catálogo del juego a la plantilla de assets v1 de avenex-docs. Conservá el original y trabajá en una copia dentro del proyecto. Respetá ID, variantes, prompts, negativos y trazabilidad. Separá cada pieza de sus pedidos. Clasificá por el destino de cada variante y marcá las dudas en Notas. Dejá todo en BORRADOR. Declará solo referencias existentes y autorizadas. No generes assets ni ejecutes prompts. Validá con tools/lote_assets.py. Entregá el XLSX editable, el ZIP de intercambio si valida, el recuento original y final de piezas y pedidos, y la lista de dudas o errores con sus filas. No subas el contenido del juego a avenex-docs.
+> Adaptá el catálogo del juego a la plantilla de assets v2 de avenex-docs. Conservá el original y trabajá en una copia dentro del proyecto. Respetá ID, variantes, prompts, negativos y trazabilidad. Separá cada pieza de sus pedidos. Usá versiones exactas y montajes para el equipamiento. No inventes aprobaciones ni huellas. Clasificá por el destino de cada variante y marcá las dudas en Notas. Dejá todo en BORRADOR. Declará solo referencias existentes y autorizadas. No generes assets ni ejecutes prompts. Validá con tools/lote_assets.py. Entregá el XLSX editable, el ZIP de intercambio si valida, el recuento original y final de piezas y pedidos, y la lista de dudas o errores con sus filas. No subas el contenido del juego a avenex-docs.

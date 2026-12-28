@@ -15,3 +15,4 @@
 2. Editá el procedimiento y su ejemplo o plantilla juntos. Si una regla queda reemplazada, explicá la razón y conservá la edición anterior en Git.
 3. Sumá una fila por revisión con edición, práctica, motivo y prueba reproducible. Verificá enlaces y retirale al ejemplo cualquier referencia privada.
 4. Registrá en el juego el enlace permanente a la revisión utilizada. Si el método sigue vigente, alcanza con dejar constancia en el cierre privado del hito.
+| 5 | [Composición modular v2](composiciones.md). Versiones, anclajes y montajes separados de los pedidos. | Validar una composición sin generación, rechazar una mano ocupada y comprobar el ZIP v1 anterior. |
