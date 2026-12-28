@@ -147,3 +147,26 @@ class ModularBatch(unittest.TestCase):
         del self.book["Anclajes"]
         with self.assertRaisesRegex(ValueError, "Anclajes"):
             self.tables()
+
+
+class AnimatedBatch(unittest.TestCase):
+    def test_demo(self):
+        example = TEMPLATE.with_name("ejemplo-animaciones-v3.xlsx")
+        data = read(example)
+        with TemporaryDirectory() as tmp:
+            out = Path(tmp) / "demo.zip"
+            package(data, validate(data, Path(tmp)), out)
+            with ZipFile(out) as z:
+                self.assertEqual(len(z.namelist()), 12)
+                self.assertEqual(len(z.read("Animaciones.csv").splitlines()), 5)
+                self.assertEqual(len(z.read("Pedidos.csv").splitlines()), 1)
+        for sheet, key, field, invalid in [
+            ("Animaciones","A1","Conjunto_ID","DESCONOCIDO"),
+            ("Montajes","M1","Perfil_Agarre","CUSTOM_1H"),
+            ("Calidad","C03","Agarre","SI"),
+            ("Calidad","C01","Reparacion","APROBADA"),
+        ]:
+            data = read(example)
+            data[sheet][key][field] = invalid
+            with self.subTest(field=field), self.assertRaises(ValueError):
+                validate(data, example.parent)

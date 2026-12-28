@@ -2,6 +2,8 @@
 
 [Guía](README.md) · [Assets](assets.md) · [Entregas](entregas.md)
 
+**Para combinar equipo y animaciones** · [Guía de entrega v3](animaciones-v3.md) · [Excel v3](plantilla-assets-v3.xlsx) · [Tres variantes de una misma base](ejemplo-animaciones-v3.xlsx)
+
 Copiá los bloques al repositorio del juego. Sustituí los campos entre corchetes y asigná el responsable antes de iniciar cada tarea.
 
 ## Diseño y decisión

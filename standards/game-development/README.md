@@ -1,6 +1,8 @@
 # Guía para crear videojuegos
 
-Edición 1 · Método de producción de Avenex · [Estándar general](../codex-operating-standard.md)
+Edición 5 · Método de producción de Avenex · [Estándar general](../codex-operating-standard.md)
+
+**Para combinar equipo y animaciones** · [Guía de entrega v3](animaciones-v3.md) · [Excel v3](plantilla-assets-v3.xlsx) · [Tres variantes de una misma base](ejemplo-animaciones-v3.xlsx)
 
 Usá esta guía para pasar de una conversación de diseño a una versión que otra persona pueda instalar, probar y aprobar. El ejemplo es un juego de estrategia en tiempo real para PC. El orden de las pruebas sirve también para otros géneros. Cambiá los riesgos, las cámaras y el presupuesto de rendimiento según tu proyecto.
 

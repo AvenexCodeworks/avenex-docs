@@ -2,6 +2,8 @@
 
 [Plantilla v2](plantilla-assets-v2.xlsx) · [Entrega de pedidos](pedidos-lote.md) · [Guía de assets](assets.md)
 
+**Para combinar equipo y animaciones** · [Guía de entrega v3](animaciones-v3.md) · [Excel v3](plantilla-assets-v3.xlsx) · [Tres variantes de una misma base](ejemplo-animaciones-v3.xlsx)
+
 Un explorador que cambia de equipo conserva el mismo cuerpo. Un vehículo con otro módulo conserva el chasis. Cada pieza se registra una vez en **Assets**. Usá **Pedidos** para producir lo que falta y **Composiciones** para combinar lo existente. Una combinación puede entregarse con Pedidos vacío. La plantilla admite varios tipos de juego y nombres de anclaje propios.
 
 ## Preparar una base

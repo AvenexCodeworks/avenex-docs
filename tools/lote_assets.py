@@ -1,4 +1,4 @@
-"""Validate an Arke Forge v1 or v2 workbook and optionally package its tables. Never runs jobs."""
+"""Validate an Arke Forge v1, v2 or v3 workbook and optionally package its tables. Never runs jobs."""
 import argparse
 import csv
 import io
@@ -25,6 +25,24 @@ MODULAR = {
 }
 V2 = {k: v.split() for k, v in MODULAR.items()}
 HEADERS = {k: v.split() for k, v in SCHEMA.items()}
+
+V3 = {
+    "Montajes": V2["Montajes"] + ["Perfil_Agarre"],
+    "Animaciones": "Asignacion_ID Composicion_ID Conjunto_ID Adaptacion Validar Exportar Notas".split(),
+    "Calidad": "Composicion_ID Geometria Agarre Animaciones Reparacion Notas".split(),
+}
+SETS = {"HUMANOID_BASIC", "HUMANOID_RIFLE", "HUMANOID_MELEE", "HUMANOID_SHIELD",
+        "HUMANOID_DAMAGE", "HUMANOID_SPECIAL"}
+GRIPS = {"RIFLE_2H", "SWORD_1H", "SHIELD_1H", "RIGID", "CUSTOM_1H", "CUSTOM_2H"}
+
+
+def columns(sheets):
+    names = set(sheets)
+    if names.intersection(("Animaciones", "Calidad")):
+        return HEADERS | V2 | V3
+    return HEADERS | V2 if names.intersection(V2) else HEADERS
+
+
 FLOWS = {
     "IMAGEN_2D": ("PNG", "WEBP"),
     "REFERENCIA_3D": ("GLB",),
@@ -39,16 +57,14 @@ ID = re.compile(r"[A-Z0-9][A-Z0-9_-]{0,63}")
 FILE = re.compile(r"entradas/[A-Za-z0-9_-]+\.(?:png|jpg|jpeg|webp)")
 REQUIRED = {"Proyecto": 4, "Assets": 3, "Pedidos": 6, "Perfiles": 5,
             "Estilos": 2, "Referencias": 4, "Versiones": 4,
-            "Anclajes": 3, "Composiciones": 5, "Montajes": 5}
+            "Anclajes": 3, "Composiciones": 5, "Montajes": 5, "Animaciones": 6, "Calidad": 5}
 
 
 def read(path):
     book = load_workbook(path, read_only=True, data_only=False)
     tables = {}
     try:
-        schema = dict(HEADERS)
-        if set(book.sheetnames).intersection(V2):
-            schema.update(V2)
+        schema = columns(book.sheetnames)
         for name, keys in schema.items():
             if name not in book:
                 raise ValueError(f"Falta hoja {name}")
@@ -61,6 +77,9 @@ def read(path):
                 if any(c.data_type in ('f', 'e') for c in cells):
                     raise ValueError(f"{loc}: fórmula o error de Excel")
                 values = [str(c.value).strip() if c.value is not None else "" for c in cells]
+                if any(values[len(keys):]):
+                    raise ValueError(f"{loc}: columna fuera de plantilla")
+                values = (values + [""] * len(keys))[:len(keys)]
                 if not any(values):
                     continue
                 for key, value in zip(keys, values):
@@ -97,7 +116,7 @@ def validate(tables, folder):
     if len(projects) != 1 or not assets or not (jobs or tables.get("Composiciones")):
         raise ValueError("Se necesita un proyecto, assets y pedidos o composiciones")
     p = next(iter(projects.values()))
-    if p["Version_Formato"] != ("2" if modular else "1") or not ID.fullmatch(p["Lote_ID"]):
+    if p["Version_Formato"] != ("3" if "Animaciones" in tables else "2" if modular else "1") or not ID.fullmatch(p["Lote_ID"]):
         raise ValueError("Proyecto: revisar Version_Formato y Lote_ID")
     parents = {}
     for key, a in assets.items():
@@ -204,13 +223,48 @@ def validate_modules(tables):
             check(row, (cid, socket) not in occupied, "anclaje ocupado")
             occupied.add((cid, socket))
         assembled.add(cid)
+    if "Animaciones" not in tables:
+        for cid, c in variants.items():
+            check(c, cid in assembled, "composición sin montajes")
+        return
+
+    grips = {cid: set() for cid in variants}
+    for row in mounts.values():
+        profile = row["Perfil_Agarre"]
+        check(row, profile in GRIPS, "Perfil_Agarre ausente o desconocido")
+        check(row, profile.endswith("_2H") == bool(row["Apoyo_ID"]), "apoyo incompatible con el perfil")
+        check(row, row["Agarre"] != row["Agarre_Apoyo"], "agarres repetidos")
+        if profile == "RIFLE_2H":
+            check(row, anchors[row["Anclaje_ID"]]["Punto"] == "hand_r" and
+                  anchors[row["Apoyo_ID"]]["Punto"] == "hand_l", "se requieren hand_r y hand_l")
+        grips[row["Composicion_ID"]].add(profile)
+
+    requested = {cid: set() for cid in variants}
+    for row in tables["Animaciones"].values():
+        cid, name = row["Composicion_ID"], row["Conjunto_ID"]
+        check(row, cid in variants, "composición desconocida")
+        check(row, versions[variants[cid]["Base_Version_ID"]]["Rig_ID"], "falta Rig_ID")
+        check(row, name in SETS and name not in requested[cid], "conjunto desconocido o repetido")
+        check(row, row["Adaptacion"] in ("AUTO", "ORIGINAL"), "adaptación inválida")
+        check(row, row["Validar"] in ("SI", "NO") and row["Exportar"] in ("SI", "NO"), "usar SI o NO")
+        need = {"HUMANOID_RIFLE": "RIFLE_2H", "HUMANOID_SHIELD": "SHIELD_1H"}.get(name)
+        check(row, not need or need in grips[cid], "falta montaje compatible con el conjunto")
+        requested[cid].add(name)
+
+    for cid, row in tables["Calidad"].items():
+        check(row, cid in variants, "composición desconocida")
+        check(row, all(row[k] in ("SI", "NO") for k in ("Geometria", "Agarre", "Animaciones")), "usar SI o NO")
+        check(row, row["Reparacion"] in ("AUTO", "MANUAL", "NO"), "reparación inválida")
+        check(row, row["Agarre"] == "NO" or cid in assembled, "sin equipo para revisar el agarre")
+        check(row, row["Animaciones"] == "NO" or requested[cid], "sin animación que revisar")
     for cid, c in variants.items():
-        check(c, cid in assembled, "composición sin montajes")
+        check(c, cid in assembled or requested[cid], "faltan montajes o movimientos")
+        check(c, cid in tables["Calidad"], "falta la fila de Calidad")
 
 
 def package(tables, files, output):
     with ZipFile(output, "x", compression=ZIP_DEFLATED) as archive:
-        for sheet, fields in (HEADERS | V2).items():
+        for sheet, fields in columns(tables).items():
             if sheet not in tables:
                 continue
             buf = io.StringIO(newline="")

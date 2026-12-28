@@ -8,6 +8,7 @@
 | 2 | [Pedidos de assets v1](pedidos-lote.md), libro y empaquetador. Separar pieza, variante y referencia evita aplicar el flujo 3D a iconos o duplicar pedidos. | Validar el ejemplo de mochila, comprobar un asset y tres pedidos y rechazar una dependencia circular. |
 | 3 | [Pruebas de escala](entregas.md). Separar el coste de simulación, selección y presentación para evitar conclusiones a partir de un único promedio. | Repetir partida normal y choque sintético, comprobar simultaneidad y registrar el peor cuadro de la exportación. |
 | 4 | [Validación entre modos](entregas.md). Evitar que una pantalla herede restricciones de otra. | Cruzar el límite con los controles visibles y comparar cantidades tras guardar y desplegar. |
+| 5 | [Composiciones animadas v3](animaciones-v3.md). Pedir varios conjuntos sobre versiones fijas y declarar controles por composición. | Validar los doce CSV, la variante sin equipo y el bloqueo por apoyo incompatible. |
 
 ## Cómo mantenerlo
 

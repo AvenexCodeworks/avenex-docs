@@ -2,7 +2,9 @@
 
 [Guía de assets](assets.md) · [Descargar la plantilla de Excel](plantilla-assets-v2.xlsx) · [Validador y empaquetador](../../tools/lote_assets.py)
 
-**Versión 2 · Un juego por lote, una revisión por composición.** Este es el formato de intercambio para los equipos. Ya se puede preparar, validar y empaquetar un pedido. La importación automática en Arke Forge está pendiente. El empaquetador se ejecuta localmente y no genera imágenes, modelos ni solicitudes de red.
+**Para combinar equipo y animaciones** · [Guía de entrega v3](animaciones-v3.md) · [Excel v3](plantilla-assets-v3.xlsx) · [Tres variantes de una misma base](ejemplo-animaciones-v3.xlsx)
+
+**Versión 2 · Un juego por lote, una revisión por composición.** Este es el formato de intercambio para los equipos. Ya se puede preparar, validar y empaquetar un pedido. Studio admite la vista previa. La ejecución automática queda pendiente. El empaquetador se ejecuta localmente y no genera imágenes, modelos ni solicitudes de red.
 
 ## Elegir el formato
 

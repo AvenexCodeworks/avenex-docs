@@ -2,6 +2,8 @@
 
 [Guía](README.md) · [Ficha para copiar](plantillas.md) · [Pruebas](entregas.md)
 
+**Para combinar equipo y animaciones** · [Guía de entrega v3](animaciones-v3.md) · [Excel v3](plantilla-assets-v3.xlsx) · [Tres variantes de una misma base](ejemplo-animaciones-v3.xlsx)
+
 El punto de partida es la distancia de cámara a la que se debe reconocer una pieza. Un modelo puede funcionar en primer plano y perder su silueta al verse junto a decenas de unidades. Probá ambos extremos antes de encargar una familia entera.
 
 ## Cómo pedir assets en lote
