@@ -44,6 +44,14 @@ python tools/lote_assets.py standards/game-development/ejemplo-animaciones-v3.xl
 
 Se esperan cuatro assets, cero pedidos, tres composiciones, tres montajes, cuatro asignaciones y tres filas de calidad. El ZIP nuevo contiene doce CSV UTF-8 con BOM y separador punto y coma, uno por hoja de datos. Adjuntá solo referencias autorizadas según la guía de pedidos. Guardá el XLSX como fuente de edición.
 
-**Alcance actual.** Studio integrado valida y muestra el plan. El visor independiente R5 prueba un conjunto por vez con archivos seleccionados a mano. El lote automático, las reparaciones y las exportaciones solicitadas en el libro requieren su propia implementación y validación. Ningún valor del libro inicia procesos automáticamente. El control de anclajes no sustituye la inspección de dedos, pliegues o intersecciones.
+## Probar una combinación desde la planilla
+
+En la versión de desarrollo de Studio integrado, abrí **Importar pedidos y composiciones** y elegí el XLSX. Con revisiones reales, usá **Probar con archivos locales**. Seleccioná juntos el cuerpo y los GLB de equipo. El navegador busca los archivos por SHA-256, incluso si cambiaron de nombre. Un archivo equivocado no habilita la revisión. Volver a importar el libro limpia la selección local.
+
+Se admite la revisión manual de composiciones LISTO con adaptación AUTO y esqueleto Arke compatible. Para BASIC y MELEE dejá esa composición sin piezas. Para RIFLE usá un solo montaje RIFLE_2H con puntos y huesos hand_r y hand_l. Seleccioná la combinación y el conjunto, pulsá **Preparar y revisar** y guardá el informe. La selección de GLB permanece en el navegador. La prueba conserva el catálogo y los originales.
+
+El ejemplo se entrega en BORRADOR, sin huellas reales. Usalo para validar el formato. Solo completá las huellas con archivos registrados y aprobados en tu proyecto.
+
+**Alcance actual.** Los visores independientes R5 y R6 prueban un conjunto por vez con archivos seleccionados a mano. El lote automático, las reparaciones y las exportaciones solicitadas en el libro requieren su propia implementación y validación. Ningún valor del libro inicia procesos automáticamente. El control de anclajes no sustituye la inspección de dedos, pliegues o intersecciones.
 
 Para migrar desde v2, trasladá las diez hojas de datos a una copia v3, actualizá la versión, completá Perfil_Agarre y las dos hojas nuevas. Los libros anteriores siguen siendo válidos en su propio formato.
