@@ -9,6 +9,7 @@
 | 3 | [Pruebas de escala](entregas.md). Separar el coste de simulación, selección y presentación para evitar conclusiones a partir de un único promedio. | Repetir partida normal y choque sintético, comprobar simultaneidad y registrar el peor cuadro de la exportación. |
 | 4 | [Validación entre modos](entregas.md). Evitar que una pantalla herede restricciones de otra. | Cruzar el límite con los controles visibles y comparar cantidades tras guardar y desplegar. |
 | 5 | [Composiciones animadas v3](animaciones-v3.md). Pedir varios conjuntos sobre versiones fijas y declarar controles por composición. | Validar los doce CSV, la variante sin equipo y el bloqueo por apoyo incompatible. |
+| 6 | [Cobertura de uniformes](assets.md). Describir la continuidad del tejido bajo las placas en cada variante. | Comparar la figura base y las poses con flexión antes de aprobar derivados. |
 
 ## Cómo mantenerlo
 

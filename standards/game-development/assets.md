@@ -61,6 +61,12 @@ Negativo opcional para el cuerpo si el modelo lo admite: `extra limbs, fused fin
 
 **TRELLIS.** En el flujo de imagen a 3D, usá el PNG de un objeto aislado con margen y fondo limpio. Revisá el alfa, evitá láminas de vistas múltiples y separá accesorios antes de reconstruir. Inspeccioná también la cara oculta del modelo. Exportá GLB y corregí geometría, normales, UV, materiales, origen y escala en un editor 3D. Probá articulaciones y pesos antes de riggear el resto del lote. Un GLB estático todavía requiere trabajo de animación.
 
+### Uniformes con cobertura integral
+
+Si el diseño requiere cobertura completa, especificá la prenda que une las placas en cada articulación. Incluí la condición en el positivo de cada vista y pose, incluso si existe un negativo común. Un ejemplo para una figura de cuerpo entero es `Opaque one-piece suit, closed helmet and neck seal, long sleeves overlapping full-finger gloves, trousers tucked into closed boots, flexible opaque fabric between all plates.`
+
+Revisá la figura de frente, de perfil y por detrás. Repetí el control al flexionar codos, levantar los brazos, arrodillarse y correr. Si la referencia de partida ya contiene el fallo, corregila antes de derivar nuevas imágenes o reconstruir el modelo. La validación del archivo de pedidos no certifica la cobertura visual.
+
 ## 4. Contrato entre arte y Godot
 
 Documentá los ejes locales en una escena patrón. Como ejemplo, usá metros, +Y arriba, origen entre los pies y frente humano hacia +Z. Comprobá la orientación de vehículos y armas con una flecha de prueba al importar. Adaptá las diferencias de ejes en el montaje para no corregir instancia por instancia.

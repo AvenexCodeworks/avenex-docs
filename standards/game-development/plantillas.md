@@ -55,6 +55,7 @@ Una pieza puede tener varias solicitudes. Asset_ID identifica la pieza, Pedido_I
 
 ```md
 ## Recepción de [ID y revisión]
+- [ ] Si se requiere cobertura integral, verificar cuello, puños, dedos, articulaciones y calzado en reposo y flexión.
 - [ ] Autoría, permisos de uso, fuentes y dependencias documentadas.
 - [ ] Escala, frente, origen y puntos de montaje comprobados al importar.
 - [ ] Materiales, máscaras, esqueleto, pesos y clips revisados según la familia.
