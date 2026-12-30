@@ -49,6 +49,8 @@ Impacto en estándares [sin cambios / propio del juego / reutilizable] —
 
 ## Catálogo de producción
 
+**Modo de generación** · [Texto autónomo o edición]. Para texto, completá [sujeto y silueta] + [materiales y paleta] + [equipo y variante visible] + [pose, cámara y fondo]. Para edición, registrá [archivo de entrada y región editable]. Comprobá cada pedido con los datos que efectivamente recibe el generador.
+
 Para pedir assets, copiá la [plantilla Excel v3](plantilla-assets-v3.xlsx) y seguí la [guía de entrega por lote](animaciones-v3.md). El empaquetador deriva las tablas del libro. Evitá mantener a mano versiones paralelas de los antiguos CSV de catálogo y prompts.
 
 Una pieza puede tener varias solicitudes. Asset_ID identifica la pieza, Pedido_ID la variante solicitada y la revisión identifica cada resultado. Vinculá al pedido el ticket y la evidencia de recepción en el registro privado del juego.

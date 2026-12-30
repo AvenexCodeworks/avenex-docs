@@ -67,6 +67,10 @@ Si el diseño requiere cobertura completa, especificá la prenda que une las pla
 
 Revisá la figura de frente, de perfil y por detrás. Repetí el control al flexionar codos, levantar los brazos, arrodillarse y correr. Si la referencia de partida ya contiene el fallo, corregila antes de derivar nuevas imágenes o reconstruir el modelo. La validación del archivo de pedidos no certifica la cobertura visual.
 
+### Generación desde texto y edición
+
+Cuando el destino recibe solo texto, cada variante debe describir por sí sola el sujeto completo, la silueta, materiales, colores, equipo, distintivo, pose y encuadre. Probá la última variante aislada, sin títulos ni archivos adjuntos. En edición, identificá la imagen que recibirá la herramienta y la región que puede cambiar. Para conservar la geometría exacta, reutilizá la malla y montá el distintivo por separado.
+
 ## 4. Contrato entre arte y Godot
 
 Documentá los ejes locales en una escena patrón. Como ejemplo, usá metros, +Y arriba, origen entre los pies y frente humano hacia +Z. Comprobá la orientación de vehículos y armas con una flecha de prueba al importar. Adaptá las diferencias de ejes en el montaje para no corregir instancia por instancia.

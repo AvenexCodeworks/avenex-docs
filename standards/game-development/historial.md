@@ -10,6 +10,7 @@
 | 4 | [Validación entre modos](entregas.md). Evitar que una pantalla herede restricciones de otra. | Cruzar el límite con los controles visibles y comparar cantidades tras guardar y desplegar. |
 | 5 | [Composiciones animadas v3](animaciones-v3.md). Pedir varios conjuntos sobre versiones fijas y declarar controles por composición. | Validar los doce CSV, la variante sin equipo y el bloqueo por apoyo incompatible. |
 | 6 | [Cobertura de uniformes](assets.md). Describir la continuidad del tejido bajo las placas en cada variante. | Comparar la figura base y las poses con flexión antes de aprobar derivados. |
+| 7 | [Prompts por variante](assets.md). Diferenciar generación desde texto y edición. | Leer una variante aislada y verificar que se pueda generar sin el resto del catálogo. |
 
 ## Cómo mantenerlo
 
