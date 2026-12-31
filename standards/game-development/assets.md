@@ -71,6 +71,10 @@ Revisá la figura de frente, de perfil y por detrás. Repetí el control al flex
 
 Cuando el destino recibe solo texto, cada variante debe describir por sí sola el sujeto completo, la silueta, materiales, colores, equipo, distintivo, pose y encuadre. Probá la última variante aislada, sin títulos ni archivos adjuntos. En edición, identificá la imagen que recibirá la herramienta y la región que puede cambiar. Para conservar la geometría exacta, reutilizá la malla y montá el distintivo por separado.
 
+### Pose para reconstrucción
+
+Cuando los brazos se fusionan con el torso, probá una pose T frontal con brazos horizontales, palmas hacia abajo y margen alrededor de ambas manos. Revisá el espacio bajo los brazos y separá las placas rígidas de la zona flexible. Documentá la pose de origen y verificá la correspondencia con la pose de reposo del esqueleto de destino antes de transferir animaciones.
+
 ## 4. Contrato entre arte y Godot
 
 Documentá los ejes locales en una escena patrón. Como ejemplo, usá metros, +Y arriba, origen entre los pies y frente humano hacia +Z. Comprobá la orientación de vehículos y armas con una flecha de prueba al importar. Adaptá las diferencias de ejes en el montaje para no corregir instancia por instancia.

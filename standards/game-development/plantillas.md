@@ -60,6 +60,7 @@ Una pieza puede tener varias solicitudes. Asset_ID identifica la pieza, Pedido_I
 - [ ] Si se requiere cobertura integral, verificar cuello, puños, dedos, articulaciones y calzado en reposo y flexión.
 - [ ] Autoría, permisos de uso, fuentes y dependencias documentadas.
 - [ ] Escala, frente, origen y puntos de montaje comprobados al importar.
+- [ ] Si hay hombros articulados, bajar y elevar cada brazo. Revisar puentes de geometría, pliegues, pesos del torso y cruce de placas.
 - [ ] Materiales, máscaras, esqueleto, pesos y clips revisados según la familia.
 - [ ] Colisión, navegación y niveles de detalle comprobados donde correspondan.
 - [ ] Capturas en cámara cercana y de juego, comparación y coste medido.
