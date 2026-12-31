@@ -75,6 +75,10 @@ Cuando el destino recibe solo texto, cada variante debe describir por sí sola e
 
 Cuando los brazos se fusionan con el torso, probá una pose T frontal con brazos horizontales, palmas hacia abajo y margen alrededor de ambas manos. Revisá el espacio bajo los brazos y separá las placas rígidas de la zona flexible. Documentá la pose de origen y verificá la correspondencia con la pose de reposo del esqueleto de destino antes de transferir animaciones.
 
+### Silueta de objetos reconocibles
+
+Empezá el prompt por la familia cotidiana, el perfil y los rasgos que permiten reconocerla a distancia. Indicá después el material y los detalles de ficción. Para una variante modular, repetí la descripción del contorno y cambiá únicamente el detalle intercambiable. Al revisar una miniatura sin color, comprobá que se reconozca el objeto y que el anclaje quede estable.
+
 ## 4. Contrato entre arte y Godot
 
 Documentá los ejes locales en una escena patrón. Como ejemplo, usá metros, +Y arriba, origen entre los pies y frente humano hacia +Z. Comprobá la orientación de vehículos y armas con una flecha de prueba al importar. Adaptá las diferencias de ejes en el montaje para no corregir instancia por instancia.

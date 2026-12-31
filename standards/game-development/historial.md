@@ -12,6 +12,7 @@
 | 6 | [Cobertura de uniformes](assets.md). Describir la continuidad del tejido bajo las placas en cada variante. | Comparar la figura base y las poses con flexión antes de aprobar derivados. |
 | 7 | [Prompts por variante](assets.md). Diferenciar generación desde texto y edición. | Leer una variante aislada y verificar que se pueda generar sin el resto del catálogo. |
 | 8 | [Pose para reconstrucción](assets.md). Separar brazos y torso al generar la figura. | Probar la movilidad del hombro y revisar la deformación de la axila tras asignar los pesos. |
+| 9 | [Silueta de objetos](assets.md). Separar el perfil reconocible del acabado de ficción. | Comparar miniaturas sin color y revisar que el cambio de inserto conserve el perfil. |
 
 ## Cómo mantenerlo
 
