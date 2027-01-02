@@ -99,3 +99,9 @@ Hacé que la simulación determine cuándo se dispara, impacta o consume una car
 En una escena A/B usá el mismo blanco, distancia, semilla y tiempo simulado. Cambiá un solo atributo. Compará impactos, munición y daño, después revisá manos, apoyos y efectos a velocidad reducida. Pausá, reanudá, agotá el efecto y reiniciá. Retirá el accesorio y comprobá que vuelvan la apariencia y los valores de base.
 
 Aceptá la pieza cuando cargue desde una copia limpia, conserve escala y animaciones, funcione en las cámaras previstas y respete el presupuesto medido. Adjuntá una comparación antes/después y la revisión visual. Si falla, seguí usando la versión aprobada y registrá el defecto con su ID.
+
+## Relieve y apoyo de personajes
+
+Para distinguir una textura rugosa de una superficie elevada, mirá el perfil con una cámara baja y girá alrededor de una loma. Si cambia la altura, usá los mismos triángulos para dibujar, apoyar los personajes y resolver el punto de las órdenes. Mantené libres los accesos a puentes y las bases de los obstáculos. Registrá por separado si la pendiente afecta a la simulación.
+
+Compará los modos con la misma inclinación y el mismo giro, aunque la extensión obligue a cambiar el encuadre. Revisá una tropa sin seleccionar y repetí con selección. Una placa debajo de los pies puede ocultar errores de apoyo.

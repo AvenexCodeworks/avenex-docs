@@ -103,3 +103,10 @@ Hito [cerrados/total] · MVP [cerrados/total] · Juego [cerrados/total]
 Revisión del método [edición y referencia] · [sin cambios / cambio y motivo]
 Próxima tarea habilitada o decisión pendiente —
 ```
+
+## Prueba de relieve
+
+- Modo, escenario, escala, inclinación, giro y encuadre.
+- Capturas laterales de una cresta y su cruce por una unidad con y sin selección.
+- Orden sobre una pendiente y comparación entre el clic y su destino.
+- Consecuencias previstas en rutas, líneas de visión y combate.

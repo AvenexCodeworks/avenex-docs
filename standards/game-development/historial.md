@@ -14,6 +14,7 @@
 | 8 | [Pose para reconstrucción](assets.md). Separar brazos y torso al generar la figura. | Probar la movilidad del hombro y revisar la deformación de la axila tras asignar los pesos. |
 | 9 | [Silueta de objetos](assets.md). Separar el perfil reconocible del acabado de ficción. | Comparar miniaturas sin color y revisar que el cambio de inserto conserve el perfil. |
 | 10 | [Materiales de terreno](assets.md). Ajustar la textura a la escala de la cámara. | Capturar detalle y vista estratégica desde la versión exportada y comparar la navegación. |
+| 11 | [Relieve y apoyo de personajes](assets.md). Distinguir forma y sombreado. | Verificar la selección sobre una pendiente y comparar giro e inclinación entre modos. |
 
 ## Cómo mantenerlo
 
