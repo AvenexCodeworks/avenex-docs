@@ -105,3 +105,9 @@ Aceptá la pieza cuando cargue desde una copia limpia, conserve escala y animaci
 Para distinguir una textura rugosa de una superficie elevada, mirá el perfil con una cámara baja y girá alrededor de una loma. Si cambia la altura, usá los mismos triángulos para dibujar, apoyar los personajes y resolver el punto de las órdenes. Mantené libres los accesos a puentes y las bases de los obstáculos. Registrá por separado si la pendiente afecta a la simulación.
 
 Compará los modos con la misma inclinación y el mismo giro, aunque la extensión obligue a cambiar el encuadre. Revisá una tropa sin seleccionar y repetí con selección. Una placa debajo de los pies puede ocultar errores de apoyo.
+
+## Presupuesto para detalles de suelo
+
+Al acercar la cámara, usá una ventana de geometría de tamaño fijo centrada en el área observada. Anclá su cuadrícula y la distribución de piedras y vegetación a coordenadas del mundo. Atenuá el borde y retirala en la vista lejana. Verificá el número máximo de instancias en el campo más pequeño y en el mayor. Un límite de instancias por vista ayuda a controlar la carga, pero los FPS se miden en el equipo de destino.
+
+Para revisar el cambio, capturá las dos versiones con la misma cámara, hora, unidades y posición. Girá y desplazate por una pendiente. Controlá el movimiento aparente de los detalles, la unión con el agua y la lectura de los caminos.

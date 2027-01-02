@@ -110,3 +110,7 @@ Próxima tarea habilitada o decisión pendiente —
 - Capturas laterales de una cresta y su cruce por una unidad con y sin selección.
 - Orden sobre una pendiente y comparación entre el clic y su destino.
 - Consecuencias previstas en rutas, líneas de visión y combate.
+
+## Comparación del detalle cercano
+
+Anotá revisión anterior y nueva, encuadre repetible, capas visibles, máximo de instancias por superficie y resultado al hacer zoom. Registrá equipo, resolución, cantidad de unidades, FPS de referencia y FPS nuevos durante el mismo recorrido.

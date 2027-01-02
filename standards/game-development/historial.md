@@ -15,6 +15,7 @@
 | 9 | [Silueta de objetos](assets.md). Separar el perfil reconocible del acabado de ficción. | Comparar miniaturas sin color y revisar que el cambio de inserto conserve el perfil. |
 | 10 | [Materiales de terreno](assets.md). Ajustar la textura a la escala de la cámara. | Capturar detalle y vista estratégica desde la versión exportada y comparar la navegación. |
 | 11 | [Relieve y apoyo de personajes](assets.md). Distinguir forma y sombreado. | Verificar la selección sobre una pendiente y comparar giro e inclinación entre modos. |
+| 12 | [Detalle cercano](assets.md). Acotar la geometría al área observada. | Comparar encuadres idénticos, estabilidad al desplazarse y carga en dos escalas. |
 
 ## Cómo mantenerlo
 
